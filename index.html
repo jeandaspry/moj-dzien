@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="pl" data-telefon><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com/firebasejs/ https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://www.gstatic.com/firebasejs/ https://api.hyperliquid.xyz https://api.open-meteo.com https://geocoding-api.open-meteo.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mój dzień">
+<title>Mój dzień</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikona.svg"><link rel="apple-touch-icon" href="ikony/ikona-180.png"><script src="motyw.js"></script>
+<link rel="preload" href="czcionki/nunito-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="styl.css"></head><body>
+<div id="tlo" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav id="nawi" aria-label="Główne widoki"></nav>
+<div id="tresc">
+<form id="szybkie" autocomplete="off"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><label class="ukryte" for="wpisz">Szukaj albo dodaj</label>
+<input id="wpisz" maxlength="300" placeholder="Szukaj albo dodaj" enterkeyhint="done" role="combobox" aria-expanded="false" aria-controls="podglad"><button type="button" class="btn" id="pas-b" data-a="pas-b">Nowy</button><div id="podglad" class="zamk"><div></div></div></form>
+<main id="main"></main></div>
+<dialog id="arkusz" aria-labelledby="ark-t"></dialog><div id="tosty" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script></body></html>
