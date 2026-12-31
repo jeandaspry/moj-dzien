@@ -1,9 +1,17 @@
 rules_version = '2';
-// Mój dzień: zalogowany właściciel czyta i zapisuje wyłącznie swoje dane. Reszta jest zamknięta.
+// Wspolne reguly projektu centrum-inwestora: Centrum inwestora (inwestor) i Moj dzien (dzien).
+// Czytac i zapisywac moze WYLACZNIE zalogowany wlasciciel. Wszystko inne jest zablokowane.
 service cloud.firestore {
   match /databases/{database}/documents {
+    match /uzytkownicy/{uid}/inwestor/{dokument} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null && request.auth.uid == uid && dokument in ['migawka', 'pit', 'dziennik-trade', 'dziennik-wpisy', 'dziennik-chrome'];
+    }
     match /uzytkownicy/{uid}/dzien/{dokument} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /{wszystko=**} {
+      allow read, write: if false;
     }
   }
 }
